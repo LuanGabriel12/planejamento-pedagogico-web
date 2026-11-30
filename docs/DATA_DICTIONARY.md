@@ -1,6 +1,6 @@
 # Dicionário de Dados — Planejamento Pedagógico Web V2
 
-Definições oficiais em [`src/types/index.ts`](src/types/index.ts) e [`src/models/auth/users.model.ts`](src/models/auth/users.model.ts).
+Definições oficiais em [`src/types/index.ts`](../src/types/index.ts) e [`src/models/auth/users.model.ts`](../src/models/auth/users.model.ts).
 
 ## 1. `EnvelopePersistenciaV2`
 

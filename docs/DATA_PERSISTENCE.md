@@ -1,6 +1,6 @@
 # Persistência de Dados — Planejamento Pedagógico Web V2
 
-Implementação centralizada em [`src/persistence/storage.ts`](src/persistence/storage.ts).
+Implementação centralizada em [`src/persistence/storage.ts`](../src/persistence/storage.ts).
 
 > **Aviso fundamental:** `localStorage` **não é um banco de dados seguro**, não possui criptografia, não isola perfis simulados e não garante retenção permanente (pode ser limpo pelo usuário, pelo navegador ou ficar limitado por cota).
 

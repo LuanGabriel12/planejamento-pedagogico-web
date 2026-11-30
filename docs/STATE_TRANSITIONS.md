@@ -1,6 +1,6 @@
 # Máquina de Estados — Planejamento Pedagógico Web V2
 
-Implementação centralizada em [`src/domain/stateMachine.ts`](src/domain/stateMachine.ts) e aplicada por [`src/domain/planningService.ts`](src/domain/planningService.ts).
+Implementação centralizada em [`src/domain/stateMachine.ts`](../src/domain/stateMachine.ts) e aplicada por [`src/domain/planningService.ts`](../src/domain/planningService.ts).
 
 ## 1. Status oficiais preservados da V1
 

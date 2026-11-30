@@ -1,8 +1,8 @@
 # Planejamento Pedagógico Quinzenal (V2)
 
-Criei este projeto originalmente para explorar uma solução que ajudasse minha mãe a organizar seus planejamentos pedagógicos quinzenais. A partir dessa necessidade próxima da minha realidade, construí a V1 com apoio do Cursor e de inteligência artificial e, nesta V2, evoluí a aplicação para um projeto demonstrativo mais confiável, testável e documentado.
+Criei este projeto originalmente para explorar uma solução que ajudasse minha mãe a organizar seus planejamentos pedagógicos quinzenais. A partir dessa necessidade, desenvolvi uma aplicação para organizar os planejamentos e acompanhar o fluxo entre professor e direção.
 
-> **Aviso importante:** esta é uma **aplicação demonstrativa local** com perfis fictícios, sem autenticação real, sem banco de dados e sem servidor. Use apenas dados fictícios. As informações ficam armazenadas somente no `localStorage` do mesmo navegador.
+> Os dados permanecem no `localStorage` do navegador; os perfis são locais e não oferecem autenticação ou privacidade para dados escolares reais.
 
 ## Demonstração online
 
@@ -20,7 +20,6 @@ O objetivo deste projeto é demonstrar, de forma prática e transparente:
 - Regras de negócio explícitas (máquina de estados), validação estruturada, integridade de dados e persistência defensiva em `localStorage`.
 - Separação entre lógica de domínio (funções puras) e interface React, com suíte automatizada de testes.
 
-Este projeto **não é** um sistema em produção, **não foi** adotado oficialmente por uma escola, **não** possui integração com APIs de inteligência artificial e **não** deve ser confundido com o projeto *AI Planning Reviewer*.
 
 ## Funcionalidades
 
@@ -63,7 +62,7 @@ src/
 └── components/     # Interface dividida por auth, layout, common, professor e diretor
 ```
 
-Mais detalhes em [ARCHITECTURE.md](ARCHITECTURE.md), [BUSINESS_RULES.md](BUSINESS_RULES.md) e [STATE_TRANSITIONS.md](STATE_TRANSITIONS.md).
+Mais detalhes em [ARCHITECTURE.md](docs/ARCHITECTURE.md), [BUSINESS_RULES.md](docs/BUSINESS_RULES.md) e [STATE_TRANSITIONS.md](docs/STATE_TRANSITIONS.md).
 
 ## Regras de negócio e estados
 
@@ -83,7 +82,7 @@ O sistema mantém os 4 status reais da V1 sem criar estados artificiais:
 - Em caso de **JSON corrompido ou falha de leitura (`storage_unavailable`)**, o sistema ativa o modo proteção: **não sobrescreve** automaticamente o armazenamento local, exibe um alerta com opção para tentar ler novamente (quando indisponível) ou baixar o registro bruto (quando corrompido), e só restaura os exemplos demonstrativos mediante confirmação explícita.
 - Na restauração explícita, o novo envelope V2 é gravado e confirmado **antes** da remoção das chaves legadas da V1; se a gravação falhar, os registros existentes permanecem intactos, e se a limpeza posterior falhar, o sistema informa explicitamente a restauração concluída com ressalvas.
 - Se a gravação no `localStorage` falhar (ex.: `QuotaExceededError`), a operação retorna erro explícito e **nunca** exibe confirmação falsa de salvamento.
-- `localStorage` pertence à origem do navegador, não oferece privacidade entre perfis simulados nem garantia de armazenamento permanente. Consulte [DATA_PERSISTENCE.md](DATA_PERSISTENCE.md) e [SECURITY.md](SECURITY.md).
+- `localStorage` pertence à origem do navegador, não oferece privacidade entre perfis simulados nem garantia de armazenamento permanente. Consulte [DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md) e [SECURITY.md](docs/SECURITY.md).
 
 ## Tecnologias utilizadas
 
@@ -104,7 +103,7 @@ npm test
 npm run build
 ```
 
-Consulte [TESTING_STRATEGY.md](TESTING_STRATEGY.md) para o escopo dos testes.
+Consulte [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) para o escopo dos testes.
 
 ## Como executar localmente
 
@@ -142,7 +141,6 @@ As imagens abaixo foram capturadas na **V1** com dados fictícios e são preserv
 | --- | --- |
 | ![Revisão de planejamento fictício na V1](docs/imagens/05-revisao.jpg) | ![Painel no modo escuro na V1](docs/imagens/06-modo-escuro.jpg) |
 
-> **Nota sobre capturas da V2:** durante a preparação desta entrega, a conexão automatizada com o Chrome DevTools não estava disponível no ambiente (`DevToolsActivePort` ausente), portanto **não** foram geradas capturas falsas nem reutilizadas imagens da V1 como se fossem da V2. A validação funcional da V2 foi executada via suíte automatizada (`Vitest` + `Testing Library` + `jsdom`). Capturas reais da V2 podem ser adicionadas em `docs/imagens-v2/` após inspeção visual em navegador local.
 
 ## Limitações conhecidas
 
@@ -152,28 +150,16 @@ As imagens abaixo foram capturadas na **V1** com dados fictícios e são preserv
 - Não há auditoria completa de conformidade WCAG com leitores de tela nem teste em todos os navegadores/dispositivos físicos.
 - Não deve receber dados escolares reais, dados pessoais ou informações de estudantes.
 
-## Minha participação e uso de assistência de IA
-
-Sou estudante de Inteligência Artificial e Machine Learning, com base principal em Python, Machine Learning, Pandas, SQL Server, Power BI, FastAPI, Pydantic e Pytest.
-
-- **Minha participação:** identifiquei o problema a partir da rotina da minha mãe, defini os requisitos do fluxo quinzenal (professor e direção), conduzi a priorização de melhorias da V2, revisei os critérios de qualidade e utilizei o projeto como laboratório prático para estudar arquitetura frontend, regras de negócio e testes automatizados.
-- **Assistência de IA:** tanto o protótipo original (com apoio do Cursor) quanto a evolução estrutural da V2 contaram com assistência de IA na escrita de código TypeScript/React, estilização Tailwind e configuração de testes.
-- **Transparência sobre domínio técnico:** ainda **não** domino autonomamente JavaScript, TypeScript, React, Tailwind CSS, Vite e ferramentas de teste frontend — estas tecnologias estão em processo ativo de estudo.
-
 ## Documentação do projeto
 
 ### Documentação técnica (V2)
-- [ARCHITECTURE.md](ARCHITECTURE.md) — Arquitetura, fluxo de dados e responsabilidades.
-- [BUSINESS_RULES.md](BUSINESS_RULES.md) — Regras de negócio e decisões documentadas.
-- [STATE_TRANSITIONS.md](STATE_TRANSITIONS.md) — Máquina de estados e matriz de permissões.
-- [DATA_PERSISTENCE.md](DATA_PERSISTENCE.md) — Estratégia de `localStorage`, recuperação de erros e migração V1/V2.
-- [DATA_DICTIONARY.md](DATA_DICTIONARY.md) — Dicionário completo de entidades e campos.
-- [SECURITY.md](SECURITY.md) — Modelo de ameaças, privacidade e limites do ambiente local.
-- [TESTING_STRATEGY.md](TESTING_STRATEGY.md) — Estratégia de testes e cobertura comportamental.
-
-### Material de estudo e entrevista
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) — Arquitetura, fluxo de dados e responsabilidades.
+- [BUSINESS_RULES.md](docs/BUSINESS_RULES.md) — Regras de negócio e decisões documentadas.
+- [STATE_TRANSITIONS.md](docs/STATE_TRANSITIONS.md) — Máquina de estados e matriz de permissões.
+- [DATA_PERSISTENCE.md](docs/DATA_PERSISTENCE.md) — Estratégia de `localStorage`, recuperação de erros e migração V1/V2.
+- [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Dicionário completo de entidades e campos.
+- [SECURITY.md](docs/SECURITY.md) — Modelo de ameaças, privacidade e limites do ambiente local.
+- [TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) — Estratégia de testes e cobertura comportamental.
 
 ### Documentos históricos preservados (V1)
-- [ESTUDO_DE_CASO.md](ESTUDO_DE_CASO.md)
-- [RELATORIO_TESTES_E_RISCOS.md](RELATORIO_TESTES_E_RISCOS.md)
-- [PUBLICACAO_PORTFOLIO.md](PUBLICACAO_PORTFOLIO.md)
+- [ESTUDO_DE_CASO.md](docs/ESTUDO_DE_CASO.md)
