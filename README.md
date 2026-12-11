@@ -1,5 +1,9 @@
 # Planejamento Pedagógico Quinzenal (V2)
 
+**Quick overview (EN).** React and TypeScript prototype for organizing 24 school planning periods and simulating teacher–administrator review. The public demo is V1. V2 runs locally with fictional profiles and browser storage, not real authentication or privacy for school records.
+
+[V2 architecture](docs/ARCHITECTURE.md) · [Test strategy](docs/TESTING_STRATEGY.md)
+
 Criei este projeto originalmente para explorar uma solução que ajudasse minha mãe a organizar seus planejamentos pedagógicos quinzenais. A partir dessa necessidade, desenvolvi uma aplicação para organizar os planejamentos e acompanhar o fluxo entre professor e direção.
 
 > Os dados permanecem no `localStorage` do navegador; os perfis são locais e não oferecem autenticação ou privacidade para dados escolares reais.
